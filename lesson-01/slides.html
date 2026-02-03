@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 01 — GitHub + Codespaces Basics</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2e;
+      --text: #e6edf7;
+      --muted: #9fb0c5;
+      --accent: #5ad1ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; }
+    section { min-height: 100vh; padding: 64px 8vw; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: linear-gradient(135deg, rgba(90,209,255,0.05), rgba(255,255,255,0)); }
+    h1 { font-size: 48px; margin: 0 0 8px; }
+    h2 { font-size: 28px; margin: 0 0 4px; color: var(--accent); }
+    p { margin: 0; color: var(--muted); font-size: 18px; }
+    ul { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 18px; }
+    .tag { display: inline-block; padding: 6px 10px; border: 1px solid var(--accent); border-radius: 999px; font-size: 14px; color: var(--accent); }
+    .grid { display: grid; gap: 10px; }
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 01 · 25–30 min</div>
+    <h1>GitHub + Codespaces Basics</h1>
+    <p>Goal: create a repo, open a Codespace, make your first commit, and understand repo → commit → push.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>GitHub account with verified email.</li>
+      <li>Browser only; no local installs needed.</li>
+    </ul>
+    <h2>Key idea</h2>
+    <p>Repository = project folder + history. Codespace = cloud dev machine for that repo.</p>
+  </section>
+
+  <section>
+    <h2>Steps 1–3</h2>
+    <ul>
+      <li><strong>Create repo</strong> (≈5m): GitHub → New → name <code>time-log-app</code>, Public/Private, add README, create.</li>
+      <li><strong>Open Codespace</strong> (≈5m): Repo → Code → Codespaces → Create on <code>main</code>; wait for VS Code in browser.</li>
+      <li><strong>Tour</strong> (≈5m): show Explorer (files), Terminal, Source Control; open <code>README.md</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Steps 4–6</h2>
+    <ul>
+      <li><strong>Edit</strong> (≈5m): add a line to <code>README.md</code> → save → <code>git status</code>.</li>
+      <li><strong>Stage &amp; commit</strong> (≈5m): <code>git add README.md</code>; <code>git commit -m "Add project description"</code>. Stage = choose files; commit = snapshot.</li>
+      <li><strong>Push</strong> (≈3–5m): <code>git push</code>; refresh GitHub to confirm.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Concept checkpoints</h2>
+    <ul>
+      <li>What is a repository?</li>
+      <li>What is a commit? Where is it before vs after push?</li>
+      <li>What problem does a Codespace solve?</li>
+    </ul>
+    <h2>Wrap-up practice</h2>
+    <ul>
+      <li>Edit README again with your own line, commit, and push.</li>
+    </ul>
+  </section>
+</body>
+</html>

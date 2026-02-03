@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 06 — API: List Logs (GET /logs)</title>
+  <style>
+    :root { --bg:#0e0f1f; --text:#eef2ff; --muted:#aab3d5; --accent:#8ae3a1; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(138,227,161,0.08),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 06 · 20–25 min</div>
+    <h1>API: List Logs</h1>
+    <p>Goal: return all time logs as JSON on <code>GET /logs</code>.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lesson 05 done.</li>
+      <li>DB has at least one row to view.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Add GET /logs</h2>
+    <ul>
+      <li>Use <code>db.all("SELECT * FROM logs ORDER BY id DESC", [], cb)</code>.</li>
+      <li>On error: log and return 500 JSON.</li>
+      <li>On success: <code>res.json(rows)</code>; newest first helps UI.</li>
+      <li>Note: <code>db.all</code> returns all rows; <code>db.run</code> is for insert/update.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Test</h2>
+    <ul>
+      <li>Run server: <code>node src/server.js</code>.</li>
+      <li>Browser: open forwarded port then <code>/logs</code> → see JSON array.</li>
+      <li>Or curl: <code>curl http://localhost:3000/logs</code>.</li>
+      <li>Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Snapshot & practice</h2>
+    <ul>
+      <li><code>git add src/server.js</code>; commit "Add GET /logs to list entries"; push.</li>
+      <li>Why return JSON instead of HTML?</li>
+      <li>Try ordering by <code>start_time DESC</code> and observe differences.</li>
+    </ul>
+  </section>
+</body>
+</html>

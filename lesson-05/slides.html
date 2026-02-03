@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 05 — API: Create Log (POST /logs)</title>
+  <style>
+    :root { --bg:#0d1024; --text:#e9ecff; --muted:#a7b1d0; --accent:#ff7eb6; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(255,126,182,0.08),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 05 · 25–30 min</div>
+    <h1>API: Create Log</h1>
+    <p>Goal: accept JSON on <code>POST /logs</code> and insert into SQLite.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lessons 1–4 done.</li>
+      <li>SQLite DB and <code>logs</code> table exist.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Add POST /logs</h2>
+    <ul>
+      <li>Destructure <code>start_time</code>, <code>end_time</code>, <code>activity</code>, <code>notes</code> from <code>req.body</code>.</li>
+      <li>Validate required fields; return 400 with error message if missing.</li>
+      <li>Insert with placeholders: <code>INSERT INTO logs (...) VALUES (?, ?, ?, ?)</code>; prevents injection.</li>
+      <li>On success respond 201 with <code>{ id: lastID }</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Test</h2>
+    <ul>
+      <li>Run server: <code>node src/server.js</code>.</li>
+      <li>POST via curl:
+        <code>curl -X POST http://localhost:3000/logs -H "Content-Type: application/json" -d '{"start_time":"2026-02-01T09:00","end_time":"2026-02-01T10:00","activity":"Study","notes":"Math"}'</code>
+      </li>
+      <li>Expect <code>{ "id": 1 }</code>. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Snapshot & questions</h2>
+    <ul>
+      <li><code>git add src/server.js</code>; <code>git commit -m "Add POST /logs to create time entries"</code>; push.</li>
+      <li>What does status 201 mean?</li>
+      <li>Why validate before inserting?</li>
+      <li>How do SQL placeholders work?</li>
+      <li>Practice: send a request missing <code>activity</code>; observe 400 error.</li>
+    </ul>
+  </section>
+</body>
+</html>

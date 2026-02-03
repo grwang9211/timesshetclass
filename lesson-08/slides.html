@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 08 — Git Workflow + Review</title>
+  <style>
+    :root { --bg:#0d1b2a; --text:#e8f1ff; --muted:#9fb2cc; --accent:#5ad1ff; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(90,209,255,0.07),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 08 · 20–25 min</div>
+    <h1>Git Workflow + Review</h1>
+    <p>Goal: practice the full Git cycle and review how the app flows end-to-end.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lessons 1–7 complete.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cycle</h2>
+    <ul>
+      <li><strong>Status & diff</strong>: <code>git status</code>; optional <code>git diff</code> to review.</li>
+      <li><strong>Make a tiny change</strong>: tweak <code>README.md</code> (describe API/UI) or add a comment in <code>app.js</code>.</li>
+      <li><strong>Stage & commit</strong>: <code>git add .</code>; <code>git commit -m "Document app flow"</code>.</li>
+      <li><strong>Push</strong>: <code>git push</code>; confirm on GitHub.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Review the flow</h2>
+    <ul>
+      <li>In browser: submit a log; watch table update.</li>
+      <li>Explain path: Form → JS fetch → Express POST → SQLite insert → GET → render table.</li>
+    </ul>
+    <h2>Concept checkpoints</h2>
+    <ul>
+      <li>What does <code>git status</code> tell you?</li>
+      <li>Why commit small, meaningful changes?</li>
+      <li>How to verify a change reached GitHub?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Practice</h2>
+    <ul>
+      <li>Create branch: <code>git checkout -b cleanup-css</code>, tweak CSS, commit, push, open PR (guide through UI).</li>
+    </ul>
+  </section>
+</body>
+</html>

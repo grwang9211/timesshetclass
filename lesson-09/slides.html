@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 09 — Validation and Errors</title>
+  <style>
+    :root { --bg:#101524; --text:#eef4ff; --muted:#9fb3d6; --accent:#ff9f1c; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(255,159,28,0.08),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 09 · 20–25 min</div>
+    <h1>Validation and Errors</h1>
+    <p>Goal: enforce good inputs and return friendly errors on both server and client.</p>
+  </section>
+
+  <section>
+    <h2>Server-side validation</h2>
+    <ul>
+      <li>Ensure <code>start_time</code>, <code>end_time</code>, <code>activity</code> exist and activity is non-empty.</li>
+      <li>Check ordering: if <code>end_time</code> ≤ <code>start_time</code>, return 400 with message.</li>
+      <li>Keep server checks even if the client validates (trust nothing from clients).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Client-side checks</h2>
+    <ul>
+      <li>Before fetch in <code>app.js</code>, compare dates; if invalid, show message and abort POST.</li>
+      <li>Add an <code>&lt;div id="error"&gt;</code> under the form; set its text instead of <code>alert</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Test cases</h2>
+    <ul>
+      <li>Missing activity → expect 400 and message.</li>
+      <li>End before start → expect 400 and message.</li>
+    </ul>
+    <h2>Practice</h2>
+    <ul>
+      <li>Add max notes length (e.g., 200 chars) on both client and server.</li>
+    </ul>
+  </section>
+</body>
+</html>

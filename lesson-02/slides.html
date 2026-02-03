@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 02 — Node Project Setup</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#111a2e; --text:#e6edf7; --muted:#9fb0c5; --accent:#7af5c9; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(122,245,201,0.06),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 02 · 25–30 min</div>
+    <h1>Node Project Setup</h1>
+    <p>Goal: initialize npm, install dependencies, create a clean folder layout.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lesson 01 complete.</li>
+      <li>In the <code>time-log-app</code> Codespace terminal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Steps 1–3</h2>
+    <ul>
+      <li><strong>Init npm</strong> (≈5m): <code>npm init -y</code> → creates <code>package.json</code>.</li>
+      <li><strong>Install deps</strong> (≈5–7m): <code>npm install express sqlite3</code>; Express = server, sqlite3 = DB driver.</li>
+      <li><strong>Create structure</strong> (≈5m): <code>mkdir src db public</code>; server vs database vs frontend.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Steps 4–6</h2>
+    <ul>
+      <li><strong>Add scripts</strong> (≈3m, optional): in <code>package.json</code> add <code>"start": "node src/server.js"</code> and <code>"dev": "node src/server.js"</code>.</li>
+      <li><strong>Verify</strong> (≈3m): <code>ls</code> to see folders; <code>git status</code> to view new files.</li>
+      <li><strong>Snapshot</strong> (≈5m): <code>git add package.json package-lock.json src db public</code>; commit "Initialize Node project and folders"; <code>git push</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Concept checkpoints</h2>
+    <ul>
+      <li>What lives in <code>package.json</code>?</li>
+      <li>Why install dependencies instead of pasting code?</li>
+      <li>Why keep <code>db/</code> separate from <code>public/</code>?</li>
+    </ul>
+    <h2>Practice</h2>
+    <ul>
+      <li>Student installs dev tool (e.g., <code>npm install --save-dev nodemon</code>) and adds a nodemon script.</li>
+    </ul>
+  </section>
+</body>
+</html>

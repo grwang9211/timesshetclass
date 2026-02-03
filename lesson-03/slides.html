@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 03 — First Express Server</title>
+  <style>
+    :root { --bg:#0f172a; --panel:#0b1220; --text:#e8eef9; --muted:#9fb0c5; --accent:#ffd166; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(255,209,102,0.07),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 03 · 25–30 min</div>
+    <h1>First Express Server</h1>
+    <p>Goal: create and run a minimal Express server responding on <code>/</code>.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lessons 1–2 done.</li>
+      <li>Deps installed; <code>src/</code> exists.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Build the server</h2>
+    <ul>
+      <li>Create <code>src/server.js</code> with Express app, root route, and listener on <code>process.env.PORT || 3000</code>.</li>
+      <li>Add JSON middleware: <code>app.use(express.json());</code> for future POSTs.</li>
+    </ul>
+    <p class="note">Key ideas: route = path + handler; use env port for Codespaces flexibility.</p>
+  </section>
+
+  <section>
+    <h2>Run &amp; view</h2>
+    <ul>
+      <li><code>node src/server.js</code></li>
+      <li>Codespaces Ports tab → open forwarded port 3000 → see "Time Log App is running!".</li>
+      <li>Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Snapshot</h2>
+    <ul>
+      <li><code>git add src/server.js</code></li>
+      <li><code>git commit -m "Add basic Express server"</code></li>
+      <li><code>git push</code></li>
+    </ul>
+    <h2>Practice</h2>
+    <ul>
+      <li>Add route <code>/hello</code> returning <code>"Hi there!"</code> and test.</li>
+      <li>Explain what <code>process.env.PORT</code> does.</li>
+    </ul>
+  </section>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 11 — Time Aggregation</title>
+  <style>
+    :root { --bg:#0d1426; --text:#eef3ff; --muted:#9fb4d5; --accent:#6ee7ff; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(110,231,255,0.08),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 11 · 20–25 min</div>
+    <h1>Time Aggregation</h1>
+    <p>Goal: add an endpoint and UI to summarize total hours per day.</p>
+  </section>
+
+  <section>
+    <h2>Endpoint</h2>
+    <ul>
+      <li>Add <code>GET /stats/daily</code> in <code>server.js</code>.</li>
+      <li>SQL: <code>SELECT date(start_time) AS day, SUM((julianday(end_time)-julianday(start_time))*24) AS hours FROM logs GROUP BY day ORDER BY day DESC;</code></li>
+      <li>On error: 500 JSON; else return rows.</li>
+      <li>Explain: <code>julianday</code> gives day fraction → multiply by 24 to get hours.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>UI block</h2>
+    <ul>
+      <li>Add stats section in <code>index.html</code> with table body <code>id="stats-rows"</code>.</li>
+      <li>In <code>app.js</code>: implement <code>loadStats()</code>, mapping rows to table, formatting hours to 2 decimals.</li>
+      <li>Create <code>refreshAll()</code> calling <code>loadLogs()</code> + <code>loadStats()</code>; call after successful POST and on page load.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Test & practice</h2>
+    <ul>
+      <li>Add a few logs; verify daily totals display.</li>
+      <li>Concept: what does <code>GROUP BY</code> do? Why convert timestamps before grouping?</li>
+      <li>Practice: switch output to minutes (multiply by <code>24*60</code> and format).</li>
+    </ul>
+  </section>
+</body>
+</html>

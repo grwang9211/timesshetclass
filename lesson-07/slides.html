@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 07 — Simple Frontend</title>
+  <style>
+    :root { --bg:#0c1524; --text:#eaf1ff; --muted:#9bb4d4; --accent:#f9c74f; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(249,199,79,0.07),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 07 · 25–30 min</div>
+    <h1>Simple Frontend</h1>
+    <p>Goal: build a minimal page to submit and view logs through the API.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lessons 1–6 complete.</li>
+      <li>POST/GET routes working.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>HTML shell</h2>
+    <ul>
+      <li>Create <code>public/index.html</code> with a form (start/end/activity/notes) and a table.</li>
+      <li>Include simple CSS for layout and readability.</li>
+      <li>Add <code>&lt;script src="app.js"&gt;</code> at bottom.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Client JS</h2>
+    <ul>
+      <li><code>loadLogs()</code>: fetch <code>/logs</code> → render rows with template strings.</li>
+      <li>Form submit handler: prevent default, collect FormData, POST JSON to <code>/logs</code>.</li>
+      <li>On success: reset form and reload logs; on error: show message.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Serve &amp; test</h2>
+    <ul>
+      <li>In <code>server.js</code>, before routes: <code>app.use(express.static("public"));</code></li>
+      <li>Run <code>node src/server.js</code>; open forwarded port; submit a log and see table update.</li>
+      <li><code>git add public/index.html public/app.js src/server.js</code>; commit "Add basic frontend for time logging"; push.</li>
+    </ul>
+    <h2>Concept checks</h2>
+    <ul>
+      <li>What does <code>fetch</code> return?</li>
+      <li>Why serve static files from Express?</li>
+      <li>Why call <code>loadLogs()</code> after POST?</li>
+    </ul>
+  </section>
+</body>
+</html>

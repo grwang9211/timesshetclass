@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 04 — SQLite Setup</title>
+  <style>
+    :root { --bg:#0e1a24; --text:#e9f2ff; --muted:#9db3c8; --accent:#9ef0ff; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(158,240,255,0.06),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 04 · 25–30 min</div>
+    <h1>SQLite Setup</h1>
+    <p>Goal: create the SQLite database file and ensure a <code>logs</code> table exists on server start.</p>
+  </section>
+
+  <section>
+    <h2>Prereqs</h2>
+    <ul>
+      <li>Lessons 1–3 complete.</li>
+      <li><code>db/</code> folder available.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Understand SQLite</h2>
+    <ul>
+      <li>File-based DB; perfect for small projects and Codespaces.</li>
+      <li>Single file (e.g., <code>time_log.db</code>) holds all tables and data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Add DB bootstrap</h2>
+    <ul>
+      <li>In <code>src/server.js</code> add <code>path</code> and <code>sqlite3</code> imports.</li>
+      <li>Create <code>dbPath</code> pointing to <code>db/time_log.db</code>; open <code>new sqlite3.Database</code>.</li>
+      <li>Use <code>db.serialize()</code> → <code>CREATE TABLE IF NOT EXISTS logs (...)</code> with columns id, start_time, end_time, activity, notes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Verify & snapshot</h2>
+    <ul>
+      <li>Run <code>node src/server.js</code>; expect no errors; stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+      <li><code>ls db</code> → confirm <code>time_log.db</code> exists.</li>
+      <li><code>git add src/server.js db/time_log.db</code>; commit "Initialize SQLite database and logs table"; push.</li>
+    </ul>
+    <h2>Practice</h2>
+    <ul>
+      <li>Open SQLite CLI: <code>sqlite3 db/time_log.db</code>; run <code>.tables</code> and <code>.schema logs</code>.</li>
+    </ul>
+  </section>
+</body>
+</html>

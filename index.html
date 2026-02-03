@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Log Lessons — Slides Index</title>
+  <style>
+    :root { --bg:#0b1220; --panel:#111a2e; --text:#e6edf7; --muted:#9fb0c5; --accent:#5ad1ff; }
+    *{box-sizing:border-box;} body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    header{padding:32px 8vw 16px;} h1{margin:0 0 8px;font-size:36px;} p{margin:0;color:var(--muted);} 
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:16px 8vw 40px;}
+    a.card{display:block;padding:16px 14px;border:1px solid rgba(90,209,255,0.35);border-radius:10px;background:linear-gradient(135deg,rgba(90,209,255,0.07),rgba(255,255,255,0));color:var(--text);text-decoration:none;transition:transform .12s ease, border-color .12s ease;}
+    a.card:hover{transform:translateY(-3px);border-color:var(--accent);} 
+    .title{font-size:18px;font-weight:700;margin:0 0 6px;} .meta{font-size:14px;color:var(--muted);margin:0;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Time Log Lessons — Slides Index</h1>
+    <p>Click any lesson to open its HTML slides.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="lesson-01/slides.html"><div class="title">Lesson 01 · GitHub + Codespaces</div><p class="meta">Basics, repo → commit → push</p></a>
+    <a class="card" href="lesson-02/slides.html"><div class="title">Lesson 02 · Node Setup</div><p class="meta">npm init, deps, structure</p></a>
+    <a class="card" href="lesson-03/slides.html"><div class="title">Lesson 03 · Express Server</div><p class="meta">Hello route, listen, JSON</p></a>
+    <a class="card" href="lesson-04/slides.html"><div class="title">Lesson 04 · SQLite Setup</div><p class="meta">DB file, table bootstrap</p></a>
+    <a class="card" href="lesson-05/slides.html"><div class="title">Lesson 05 · POST /logs</div><p class="meta">Validate, insert, 201</p></a>
+    <a class="card" href="lesson-06/slides.html"><div class="title">Lesson 06 · GET /logs</div><p class="meta">List JSON, ordering</p></a>
+    <a class="card" href="lesson-07/slides.html"><div class="title">Lesson 07 · Frontend</div><p class="meta">Form, fetch, table</p></a>
+    <a class="card" href="lesson-08/slides.html"><div class="title">Lesson 08 · Git Workflow</div><p class="meta">Status, commit, push</p></a>
+    <a class="card" href="lesson-09/slides.html"><div class="title">Lesson 09 · Validation</div><p class="meta">Checks, errors, UX</p></a>
+    <a class="card" href="lesson-10/slides.html"><div class="title">Lesson 10 · Styling</div><p class="meta">Theme, layout, responsive</p></a>
+    <a class="card" href="lesson-11/slides.html"><div class="title">Lesson 11 · Aggregation</div><p class="meta">Daily totals endpoint/UI</p></a>
+    <a class="card" href="lesson-12/slides.html"><div class="title">Lesson 12 · Share Preview</div><p class="meta">Public port, safety</p></a>
+  </div>
+</body>
+</html>

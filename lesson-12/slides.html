@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 12 — Shareable Preview</title>
+  <style>
+    :root { --bg:#0f141f; --text:#eef4ff; --muted:#9fb3d5; --accent:#7bdff2; }
+    *{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;}
+    section{min-height:100vh;padding:64px 8vw;display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(135deg,rgba(123,223,242,0.08),rgba(255,255,255,0));}
+    h1{font-size:48px;margin:0 0 8px;} h2{font-size:28px;margin:0 0 4px;color:var(--accent);} p{margin:0;color:var(--muted);font-size:18px;} ul{margin:0;padding-left:22px;display:grid;gap:10px;font-size:18px;} .tag{display:inline-block;padding:6px 10px;border:1px solid var(--accent);border-radius:999px;font-size:14px;color:var(--accent);} code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <section>
+    <div class="tag">Lesson 12 · 15–20 min</div>
+    <h1>Shareable Preview</h1>
+    <p>Goal: make the running app reachable through a public Codespaces port and share the link safely.</p>
+  </section>
+
+  <section>
+    <h2>Expose the app</h2>
+    <ul>
+      <li>Run server: <code>npm run start</code> (or <code>node src/server.js</code>).</li>
+      <li>Open Ports tab; ensure port 3000 is forwarded.</li>
+      <li>Right-click port 3000 → Port Visibility → Public; copy the URL.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Verify & share</h2>
+    <ul>
+      <li>Open the public URL in new/incognito tab to confirm external access.</li>
+      <li>Share link with classmates/testers.</li>
+    </ul>
+    <h2>Safety</h2>
+    <ul>
+      <li>Public link works only while server runs and port is public.</li>
+      <li>When done, stop server or set port back to Private.</li>
+      <li>Practice: toggle to Private and verify the URL stops responding.</li>
+    </ul>
+  </section>
+</body>
+</html>
